@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Thirsty For Knowledge</title>
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600;700&family=Noto+Serif+Bengali:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- EmailJS SDK -->
+  <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+
+  <style>
+    :root {
+      --fb-blue: #1877f2;
+      --fb-blue-dark: #166fe5;
+      --bg: #fff;
+      --border: #dddfe2;
+      --text: #050505;
+      --text-light: #65676b;
+      --success: #31a24c;
+      --error: #e03636;
+    }
+
+    *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+
+    body {
+      font-family: 'Noto Sans', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    .bangla {
+      font-family: 'Noto Serif Bengali', serif;
+    }
+
+    h1, h2, h3, .section-card, .notice-list, .notice-item,
+    .form-group label, .form-group input, .form-group textarea,
+    #form-status, .section-subtitle {
+      font-family: 'Noto Serif Bengali', serif;
+    }
+
+    /* Cover */
+    .cover {
+      position: relative;
+      height: 220px;
+      background: linear-gradient(135deg, var(--fb-blue), #0e5dd8);
+      overflow: hidden;
+    }
+
+    .cover-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0.92;
+    }
+
+    .follow-btn {
+      position: absolute;
+      bottom: 20px;
+      right: 20px;
+      background: white;
+      color: var(--fb-blue);
+      padding: 8px 18px;
+      border-radius: 50px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      text-decoration: none;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.12);
+      z-index: 10;
+    }
+
+    .follow-btn:hover { background: #e7f3ff; }
+
+    .music-control {
+      position: absolute;
+      bottom: 20px;
+      left: 20px;
+      background: white;
+      padding: 8px 16px;
+      border-radius: 50px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--fb-blue);
+      cursor: pointer;
+      user-select: none;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+      z-index: 10;
+    }
+
+    /* Tabs */
+    .tabs {
+      background: white;
+      border-bottom: 1px solid var(--border);
+      margin-top: 20px;
+    }
+
+    .tabs ul {
+      display: flex;
+      max-width: 920px;
+      margin: 0 auto;
+      list-style: none;
+    }
+
+    .tabs a {
+      display: block;
+      padding: 14px 24px;
+      color: var(--text-light);
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .tabs a.active,
+    .tabs a:hover {
+      color: var(--fb-blue);
+      border-bottom: 4px solid var(--fb-blue);
+    }
+
+    /* Container & Post */
+    .container {
+      max-width: 920px;
+      margin: 40px auto;
+      padding: 0 16px;
+    }
+
+    .post {
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      margin-bottom: 28px;
+      overflow: hidden;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+    }
+
+    .post-header {
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .post-avatar {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+    }
+
+    .post-meta .name { font-weight: 600; }
+    .post-meta .time { color: var(--text-light); font-size: 0.85rem; }
+
+    .post-image-wrapper {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      overflow: hidden;
+    }
+
+    .post-image {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .post-text {
+      padding: 16px;
+      font-size: 1.03rem;
+    }
+
+    .post-btn {
+      display: block;
+      margin: 0 16px 16px;
+      padding: 10px;
+      background: var(--fb-blue);
+      color: white;
+      text-align: center;
+      border-radius: 6px;
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .post-btn:hover { background: var(--fb-blue-dark); }
+
+    /* Section Card (Contact & Notice) */
+    .section-card {
+      background: white;
+      border-radius: 12px;
+      box-shadow: 0 1px 8px rgba(0,0,0,0.08);
+      padding: 40px 30px;
+      text-align: center;
+    }
+
+    .section-card h2 {
+      font-size: 2.1rem;
+      margin-bottom: 12px;
+      color: var(--fb-blue);
+      font-weight: 700;
+    }
+
+    .section-subtitle {
+      color: var(--text-light);
+      margin-bottom: 35px;
+      font-size: 1.1rem;
+    }
+
+    /* Form */
+    .contact-form {
+      max-width: 540px;
+      margin: 0 auto 30px;
+      text-align: left;
+    }
+
+    .form-group {
+      margin-bottom: 22px;
+    }
+
+    .form-group label {
+      display: block;
+      margin-bottom: 6px;
+      font-weight: 600;
+      color: #222;
+    }
+
+    .form-group input,
+    .form-group textarea {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1px solid #ccd0d5;
+      border-radius: 6px;
+      font-size: 1rem;
+    }
+
+    .form-group textarea {
+      min-height: 130px;
+      resize: vertical;
+    }
+
+    .submit-btn {
+      width: 100%;
+      padding: 14px;
+      background: var(--fb-blue);
+      color: white;
+      border: none;
+      border-radius: 6px;
+      font-size: 1.1rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .submit-btn:hover { background: var(--fb-blue-dark); }
+
+    #form-status {
+      margin-top: 18px;
+      font-weight: 600;
+      text-align: center;
+      min-height: 1.4em;
+    }
+
+    /* Notice */
+    .notice-list {
+      text-align: left;
+      max-width: 720px;
+      margin: 0 auto;
+    }
+
+    .notice-item {
+      background: #f8f9fa;
+      padding: 22px;
+      border-radius: 10px;
+      margin-bottom: 22px;
+      border-left: 5px solid var(--fb-blue);
+    }
+
+    .notice-item h3 {
+      margin-bottom: 10px;
+      color: var(--fb-blue);
+      font-size: 1.3rem;
+    }
+
+    .notice-item small {
+      color: #777;
+      font-size: 0.9rem;
+    }
+
+    @media (max-width: 768px) {
+      .cover { height: 180px; }
+      .follow-btn, .music-control { bottom: 15px; font-size: 0.9rem; padding: 7px 14px; }
+      .tabs { margin-top: 15px; }
+      .container { margin-top: 30px; padding: 0 12px; }
+      .section-card { padding: 30px 20px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- Background Music -->
+<audio id="bgMusic" loop>
+  <source src="bgm.mp3" type="audio/mpeg">
+  Your browser does not support the audio element.
+</audio>
+
+<div class="cover">
+  <img class="cover-img" src="cover.jpg" alt="Cover Photo">
+  <a href="https://www.facebook.com/ThirstyForKnowledge26" target="_blank" class="follow-btn">Follow</a>
+  <div class="music-control" id="musicToggle">🔊 Play Music</div>
+</div>
+
+<nav class="tabs">
+  <ul>
+    <li><a href="#" class="active">Posts</a></li>
+    <li><a href="#contact">Contact</a></li>
+    <li><a href="#notice">Notice</a></li>
+  </ul>
+</nav>
+
+<div class="container">
+  <!-- Posts Section -->
+  <div id="posts">
+    <h2 style="margin-bottom: 28px;" class="bangla">সাম্প্রতিক পোস্টসমূহ</h2>
+
+    <!-- Example Post -->
+        <div class="post">
+      <div class="post-header">
+        <img class="post-avatar" src="logo.png" alt="">
+        <div class="post-meta">
+          <div class="name">Thirsty For Knowledge</div>
+          <div class="time">January 2026 · Public</div>
+        </div>
+      </div>
+      <div class="post-image-wrapper">
+        <img class="post-image" src="logo.png" alt="">
+      </div>
+      <div class="post-text bangla">
+        আসছে ....
+      </div>
+      <a href="https://www.facebook.com/ThirstyForKnowledge26" target="_blank" class="post-btn">Read details→</a>
+    </div>
+        <div class="post">
+      <div class="post-header">
+        <img class="post-avatar" src="logo.png" alt="">
+        <div class="post-meta">
+          <div class="name">Thirsty For Knowledge</div>
+          <div class="time">January 2026 · Public</div>
+        </div>
+      </div>
+      <div class="post-image-wrapper">
+        <img class="post-image" src="16januS.jpg" alt="">
+      </div>
+      <div class="post-text bangla">
+        ১৯৭২ সালের ১৬ জানুয়ারি ছিল স্বাধীন বাংলাদেশের ইতিহাস প্রথম জাতীয় শোক দিবস। মুক্তিযুদ্ধের বিজয়ের মাত্র কিছুদিন.......
+      </div>
+      <a href="https://www.facebook.com/share/1Fz3TEeNR9/" target="_blank" class="post-btn">Read details→</a>
+    </div>
+        <div class="post">
+      <div class="post-header">
+        <img class="post-avatar" src="logo.png" alt="">
+        <div class="post-meta">
+          <div class="name">Thirsty For Knowledge</div>
+          <div class="time">January 2026· Public</div>
+        </div>
+      </div>
+      <div class="post-image-wrapper">
+        <img class="post-image" src="Nelson.jpg" alt="">
+      </div>
+      <div class="post-text bangla">
+       ১৯৯০ সালের ১১ ফেব্রুয়ারি। দক্ষিণ আফ্রিকার ইতিহাসে এই দিনটি চিরকাল মনে রাখা হবে। নেলসন ম্যান্ডেলা ২৭ বছরের দীর্ঘ কারাবাস শেষ করে ভিক্টর ভার্স্টার কারাগার ............
+      </div>
+      <a href="https://www.facebook.com/share/1AQFZ3qYwN/" target="_blank" class="post-btn">Read details→</a>
+    </div>
+        <div class="post">
+      <div class="post-header">
+        <img class="post-avatar" src="logo.png" alt="">
+        <div class="post-meta">
+          <div class="name">Thirsty For Knowledge</div>
+          <div class="time">January 2026 · Public</div>
+        </div>
+      </div>
+      <div class="post-image-wrapper">
+        <img class="post-image" src="felani.jpg" alt="">
+      </div>
+      <div class="post-text bangla">
+        ২০১১ সালের ৭ জানুয়ারি কুড়িগ্রামের ফুলবাড়ী উপজেলার অনন্তপুর সীমন্ত দিয়ে বাবার সঙ্গে কাঁটাতারের বেড়া পার হওয়ার সময় ভারতীয় সীমান্ত রক্ষী বাহিনী......
+      </div>
+      <a href="https://www.facebook.com/share/1Fzq4wZSjv/" target="_blank" class="post-btn">Read details→</a>
+    </div>
+        <div class="post">
+      <div class="post-header">
+        <img class="post-avatar" src="logo.png" alt="">
+        <div class="post-meta">
+          <div class="name">Thirsty For Knowledge</div>
+          <div class="time">January 2026 · Public</div>
+        </div>
+      </div>
+      <div class="post-image-wrapper">
+        <img class="post-image" src="andalus.jpg" alt="">
+      </div>
+      <div class="post-text bangla">
+      আল আন্দালুস (বর্তমান স্পেন ও পর্তুগাল) যে তারিক বিন জিয়াদ, মুসা ও আবদুর রহমান'রা ৪২ বছরে প্রতিষ্ঠা করে ছিলেন। কয়েক শতক পর সেই বৃহৎ আন্দালুস বিভক্ত......
+      </div>
+      <a href="https://www.facebook.com/share/1PcRKGNR4P/" target="_blank" class="post-btn">Read details→</a>
+    </div>
+   <!-- অন্যান্য পোস্ট যোগ করো... -->
+  </div>
+
+  <!-- Contact Section -->
+  <div id="contact" class="section-card" style="display: none;">
+    <h2>যোগাযোগ করুন</h2>
+    <p class="section-subtitle">যেকোনো প্রশ্ন, পরামর্শ বা সহযোগিতার জন্য নিচের ফর্মটি পূরণ করুন</p>
+
+    <form id="contact-form" class="contact-form">
+      <div class="form-group">
+        <label for="user_name">আপনার নাম</label>
+        <input type="text" name="user_name" id="user_name" placeholder="আপনার নাম লিখুন" required>
+      </div>
+
+      <div class="form-group">
+        <label for="user_email">আপনার ইমেইল</label>
+        <input type="email" name="user_email" id="user_email" placeholder="আপনার ইমেইল অ্যাড্রেস" required>
+      </div>
+
+      <div class="form-group">
+        <label for="message">বার্তা</label>
+        <textarea name="message" id="message" placeholder="আপনার বার্তা লিখুন..." required></textarea>
+      </div>
+
+      <button type="submit" class="submit-btn">Submit</button>
+
+      <p id="form-status"></p>
+    </form>
+
+    <p class="bangla" style="margin-top: 25px; color: var(--text-light); font-size: 0.95rem;">
+      অথবা সরাসরি <a href="https://m.me/ThirstyForKnowledge26" target="_blank" style="color: var(--fb-blue); font-weight: 600;">মেসেঞ্জার</a>-এ যোগাযোগ করুন
+    </p>
+  </div>
+
+  <!-- Notice Section -->
+  <div id="notice" class="section-card" style="display: none;">
+    <h2>নোটিশ / ঘোষণা</h2>
+    <p class="section-subtitle">গুরুত্বপূর্ণ আপডেট ও ঘোষণাসমূহ</p>
+
+    <div class="notice-list">
+      <div class="notice-item">
+        <h3>চুকনগর গনহত্যা ২০মে ১৯৭১ !</h3>
+        <p>চুকনগর গনহত্যা নিয়ে আমাদের পোস্ট আগামী ২৫ জানুয়ারি রবিবার সকালে প্রকাশ করা হবে ইনশাআল্লাহ। </p>
+        <small>তারিখ:১৯ জানুয়ারি ২০২৬</small>
+      </div>
+      <div class="notice-item">
+        <h3>ফেলানী হত্যাকান্ড</h3>
+        <p>সীমান্তে ২০১১ সালের ৭ জানুয়ারি বাংলাদেশি কিশোরী ফেলানী হত্যাকান্ড নিয়ে আমাদের পোস্ট ৭ জানুয়ারি প্রকাশ করা হবে </p>
+        <small>তারিখ:৫ জানুয়ারি ২০২৬</small>
+      </div>
+
+      <div class="notice-item">
+        <h3>আপনার মতামত খুবই গুরুত্বপূর্ণ</h3>
+        <p>আপনি কোন ধরনের টপিক নিয়ে আরও জানতে চান? কোনো পরামর্শ থাকলে অবশ্যই জানান।</p>
+        <small>তারিখ:৫ জানুয়ারি ২০২৬</small>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+// EmailJS Initialization - এখানে তোমার নিজের কী বসাবে
+(function(){
+  emailjs.init({
+    publicKey: "5cFMqOSC_-ZhtOYC3",
+  });
+})();
+
+// Contact Form Submit
+document.getElementById('contact-form')?.addEventListener('submit', function(e) {
+  e.preventDefault();
+
+  const status = document.getElementById('form-status');
+  status.textContent = "পাঠানো হচ্ছে...";
+  status.style.color = "var(--fb-blue)";
+
+  emailjs.sendForm(
+    'service_umfpq1g',
+    'template_1b7hpzm',
+    this
+  )
+  .then(() => {
+    status.textContent = "ধন্যবাদ! আপনার বার্তা সফলভাবে পাঠানো হয়েছে ✓";
+    status.style.color = "var(--success)";
+    this.reset();
+  }, (error) => {
+    status.textContent = "দুঃখিত! কোনো সমস্যা হয়েছে। আবার চেষ্টা করুন।";
+    status.style.color = "var(--error)";
+    console.error('EmailJS Error:', error);
+  });
+});
+
+// Music Control
+const audio = document.getElementById('bgMusic');
+const musicToggle = document.getElementById('musicToggle');
+let isPlaying = false;
+
+musicToggle.addEventListener('click', () => {
+  if (isPlaying) {
+    audio.pause();
+    musicToggle.textContent = "🔇 Muted";
+    musicToggle.style.background = "rgba(255,255,255,0.75)";
+  } else {
+    audio.play().catch(() => console.log("Autoplay blocked"));
+    musicToggle.textContent = "🔊 Playing";
+    musicToggle.style.background = "rgba(24,119,242,0.18)";
+  }
+  isPlaying = !isPlaying;
+});
+
+// Tabs Switching
+document.querySelectorAll('.tabs a').forEach(el => {
+  el.addEventListener('click', e => {
+    e.preventDefault();
+    
+    document.querySelectorAll('.tabs a').forEach(a => a.classList.remove('active'));
+    el.classList.add('active');
+
+    const target = el.getAttribute('href').substring(1);
+    
+    document.getElementById('posts').style.display   = target === 'posts'  ? 'block' : 'none';
+    document.getElementById('contact').style.display = target === 'contact'? 'block' : 'none';
+    document.getElementById('notice').style.display  = target === 'notice' ? 'block' : 'none';
+  });
+});
+</script>
+</body>
+</html>
