@@ -73,7 +73,7 @@
       z-index: 10;
     }
 
-    .follow-btn:hover { background: #e7f3ff; }
+    .follow-btn:hover { background: #e7f3f; }
 
     .music-control {
       position: absolute;
@@ -301,9 +301,9 @@
 </audio>
 
 <div class="cover">
-  <img class="cover-img" src="cover.jpg" alt="Cover Photo">
+  <img class="cover-img" src="cover3.gif" alt="Cover Photo">
   <a href="https://www.facebook.com/ThirstyForKnowledge26" target="_blank" class="follow-btn">Follow</a>
-  <div class="music-control" id="musicToggle">🔊 Play Music</div>
+  <div class="music-control" id="musicToggle">🎶</div>
 </div>
 
 <nav class="tabs">
@@ -317,8 +317,15 @@
 <div class="container">
   <!-- Posts Section -->
   <div id="posts">
-    <h2 style="margin-bottom: 28px;" class="bangla">সাম্প্রতিক পোস্টসমূহ</h2>
-
+  <!-- সার্চ বার -->
+  <div class="search-container" style="margin-bottom: 24px; max-width: 500px;">
+    <input 
+      type="text" 
+      id="searchInput" 
+      placeholder="পোস্ট সার্চ করুন"
+      style="width: 100%; padding: 12px; border: 1px solid #dddfe2; border-radius: 6px; font-size: 1rem;"
+    >
+</div>
     <!-- Example Post -->
         <div class="post">
       <div class="post-header">
@@ -329,12 +336,12 @@
         </div>
       </div>
       <div class="post-image-wrapper">
-        <img class="post-image" src="logo.png" alt="">
+        <img class="post-image" src="Chuknagar.jpg" alt="">
       </div>
       <div class="post-text bangla">
-        আসছে ....
+        ১৯৭১ সালের ২০মে, খুলনার ডুমুরিয়া উপজেলার চুকনগর বাজার, যেটা ভারত সীমান্তের খুব কাছাকাছি পড়ে। যা পরিণত হয়েছিল এক নির্মম ও পৈশাচিক হত্যাকান্ডের স্থানে।যেখানে দিনের আলোয় অত্যন্ত ঠান্ডা মাথায় হত্যা করা হয়.........
       </div>
-      <a href="https://www.facebook.com/ThirstyForKnowledge26" target="_blank" class="post-btn">Read details→</a>
+      <a href="https://www.facebook.com/share/17Q1YxC7Sa/" target="_blank" class="post-btn">Read details→</a>
     </div>
         <div class="post">
       <div class="post-header">
@@ -500,11 +507,11 @@ let isPlaying = false;
 musicToggle.addEventListener('click', () => {
   if (isPlaying) {
     audio.pause();
-    musicToggle.textContent = "🔇 Muted";
+    musicToggle.textContent = "🔇";
     musicToggle.style.background = "rgba(255,255,255,0.75)";
   } else {
     audio.play().catch(() => console.log("Autoplay blocked"));
-    musicToggle.textContent = "🔊 Playing";
+    musicToggle.textContent = "🔊";
     musicToggle.style.background = "rgba(24,119,242,0.18)";
   }
   isPlaying = !isPlaying;
@@ -524,6 +531,41 @@ document.querySelectorAll('.tabs a').forEach(el => {
     document.getElementById('contact').style.display = target === 'contact'? 'block' : 'none';
     document.getElementById('notice').style.display  = target === 'notice' ? 'block' : 'none';
   });
+  // সার্চ ফাংশন
+document.getElementById('searchInput')?.addEventListener('input', function(e) {
+  const searchTerm = e.target.value.toLowerCase().trim();
+  const posts = document.querySelectorAll('#posts .post');
+
+  posts.forEach(post => {
+    // পোস্টের টেক্সট + টাইটেল/মেটা থেকে সার্চ করা
+    const textElement = post.querySelector('.post-text');
+    const metaTime = post.querySelector('.post-meta .time');
+    const metaName = post.querySelector('.post-meta .name');
+
+    const postText = (textElement ? textElement.textContent : '').toLowerCase();
+    const postMeta = (
+      (metaTime ? metaTime.textContent : '') + ' ' +
+      (metaName ? metaName.textContent : '')
+    ).toLowerCase();
+
+    const fullText = postText + ' ' + postMeta;
+
+    if (searchTerm === '') {
+      post.style.display = 'block'; // সব দেখাও যদি সার্চ খালি হয়
+    } else if (fullText.includes(searchTerm)) {
+      post.style.display = 'block';
+    } else {
+      post.style.display = 'none';
+    }
+  });
+
+  // যদি কোনো পোস্ট না মিলে তাহলে একটা মেসেজ দেখাতে চাইলে
+  const visiblePosts = Array.from(posts).filter(p => p.style.display !== 'none');
+  if (searchTerm !== '' && visiblePosts.length === 0) {
+    // ঐচ্ছিক: "কোনো পোস্ট পাওয়া যায়নি" মেসেজ যোগ করতে পারো
+    console.log("No results");
+  }
+});
 });
 </script>
 </body>
